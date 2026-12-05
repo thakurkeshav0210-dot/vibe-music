@@ -42,8 +42,6 @@ h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-2px;margin:14
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .controls{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
 .play-status{color:var(--muted);text-align:center;font-size:13px;margin:16px 0}
-.yt-link{display:block;text-align:center;color:#c7a6ff;font-size:13px;text-decoration:none;margin-top:10px}
-.yt-link:hover{text-decoration:underline}
 .help{margin-top:25px;padding:20px;background:#141020;border:1px solid var(--line);border-radius:18px;color:#aab5ad;line-height:1.6;font-size:13px}
 .help b{color:#f1eaff}.help a{color:#c7a6ff}
 #keyStatus{margin-top:8px;color:#d7c0ff}
@@ -90,7 +88,6 @@ footer{text-align:center;color:#9388a8;margin-top:35px;font-size:12px}
       <button class="btn secondary" id="prevBtn" type="button">⏮ Previous</button>
     </div>
     <p class="play-status" id="playStatus">Ready</p>
-    <a class="yt-link" id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube</a>
   </section>
 
   <footer>Vibe Music · Made with care by Keshav</footer>
@@ -104,7 +101,6 @@ const statusText=document.getElementById('status');
 const player=document.getElementById('youtubePlayer');
 const nowTitle=document.getElementById('nowTitle');
 const playStatus=document.getElementById('playStatus');
-const youtubeLink=document.getElementById('youtubeLink');
 let songs=[];
 let currentIndex=-1;
 function escapeHTML(value){
@@ -116,8 +112,7 @@ function playSong(index){
  const song=songs[index];
  nowTitle.textContent=song.title;
  player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&rel=0';
- youtubeLink.href='https://www.youtube.com/watch?v='+encodeURIComponent(song.id);
- playStatus.textContent='If playback is unavailable, choose another result or open it on YouTube';
+ playStatus.textContent='If playback is unavailable, choose another result';
  document.querySelectorAll('.song .btn').forEach((b,i)=>b.textContent=i===index?'▶ Now Playing':'▶ Play Song');
  document.getElementById('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
 }
