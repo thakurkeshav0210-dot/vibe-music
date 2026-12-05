@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#100d1f">
+<title>Vibe Music — Keshav</title>
+<style>
+:root{--bg:#0b0914;--surface:#171326;--surface2:#211a36;--green:#b58cff;--text:#f7f3ff;--muted:#b7aecb;--line:#34294a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#281849 0,transparent 38%),linear-gradient(135deg,#100d1f 0,#0b0914 48%,#090812 100%);color:var(--text);font:15px Inter,system-ui,-apple-system,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1240px;margin:auto;padding:30px 28px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}
+.brand{font-size:30px;font-weight:900;letter-spacing:-1.3px}.brand span{color:var(--green)}
+.credit{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{border:1px solid #594477;background:#211832;color:#e1ceff;padding:9px 14px;border-radius:99px;font-size:12px;font-weight:700}
+.hero{padding:38px 36px;border-radius:28px;background:radial-gradient(circle at 86% 12%,#7045a8 0,transparent 34%),radial-gradient(circle at 8% 100%,#39245d 0,transparent 42%),linear-gradient(115deg,#211633,#171126 62%,#100d1c);border:1px solid #44315f;margin-bottom:28px;box-shadow:0 22px 65px #05030b80}
+.eyebrow{color:#d9c0ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-2px;margin:14px 0 12px;max-width:700px}
+.sub{color:#d0c7df;line-height:1.6;font-size:16px;margin:0;max-width:650px}
+.search{display:flex;gap:10px;margin:28px 0 0;max-width:760px}
+.search input,.key-row input{flex:1;min-width:0;background:#100d1b;color:white;border:1px solid #4a3a63;border-radius:99px;padding:16px 21px;font-size:15px;outline:none}
+.search input:focus,.key-row input:focus{border-color:var(--green)}
+.btn{border:0;border-radius:99px;padding:14px 24px;background:linear-gradient(135deg,#c6a4ff,#9d6cff);color:#160d27;font-weight:850;font-size:14px;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:scale(1.02)}
+.btn.secondary{background:#29213b;color:#f5efff;border:1px solid #514269}
+.status{color:var(--muted);margin:24px 0 16px}
+.section-title{font-size:23px;letter-spacing:-.5px;margin:28px 0 16px}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.song{background:linear-gradient(155deg,#1b1630,#141020);border:1px solid #302643;border-radius:18px;padding:13px;min-width:0;transition:.18s}
+.song:hover{background:var(--surface2);transform:translateY(-4px);border-color:#8060ae;box-shadow:0 14px 32px #05030b70}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#302543;display:block}
+.song h3{font-size:14px;line-height:1.45;margin:13px 2px 6px;overflow-wrap:anywhere}
+.channel{color:var(--muted);font-size:12px;margin:0 2px 14px}
+.song .btn{width:100%;padding:11px;font-size:13px}
+.empty{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;color:#b6c1b9;line-height:1.6}
+.player-card{margin-top:34px;background:linear-gradient(145deg,#211832,#120f1d);border:1px solid #49345f;border-radius:24px;padding:26px}
+.player-card h2{font-size:23px;margin:0 0 8px}
+.now-title{color:#d0c7df;font-size:15px;line-height:1.5;margin:0 0 20px;overflow-wrap:anywhere}
+.video-wrap{position:relative;width:100%;max-width:850px;margin:auto;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.controls{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.play-status{color:var(--muted);text-align:center;font-size:13px;margin:16px 0}
+.yt-link{display:block;text-align:center;color:#c7a6ff;font-size:13px;text-decoration:none;margin-top:10px}
+.yt-link:hover{text-decoration:underline}
+.help{margin-top:25px;padding:20px;background:#141020;border:1px solid var(--line);border-radius:18px;color:#aab5ad;line-height:1.6;font-size:13px}
+.help b{color:#f1eaff}.help a{color:#c7a6ff}
+#keyStatus{margin-top:8px;color:#d7c0ff}
+footer{text-align:center;color:#9388a8;margin-top:35px;font-size:12px}
+@media(max-width:900px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:18px 14px 45px}header{align-items:flex-start}.hero{padding:26px 20px;border-radius:22px}h1{letter-spacing:-1px}.search{flex-direction:column}.search .btn{padding:15px}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song{padding:10px}.song h3{font-size:13px}.player-card{padding:17px}.controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Vibe <span>Music</span> ♪</div>
+      <div class="credit">made with care by Keshav</div>
+    </div>
+    <div class="pill">YOUR SOUND SPACE</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">YOUR DAILY SOUNDTRACK</div>
+    <h1>Your sound.<br> Your mood.</h1>
+    <p class="sub">Discover Bollywood favourites, timeless melodies and the songs that make every moment special.</p>
+    <form class="search" id="searchForm">
+    <input id="query" type="search" placeholder="Search Hindi songs..." autocomplete="off" required>
+    <button class="btn" type="submit">Search songs</button>
+    </form>
+  </section>
+
+  <h2 class="section-title">Discover your next vibe</h2>
+  <p class="status" id="status">Search for your favourite Bollywood songs to get started.</p>
+  <section class="results" id="results">
+    <div class="empty">🎶 Search a song, movie, singer or artist. Choose a result and play it in the official YouTube player below.</div>
+  </section>
+
+  <section class="player-card" id="playerSection">
+    <h2>Now playing</h2>
+    <p class="now-title" id="nowTitle">Choose a song to start listening</p>
+    <div class="video-wrap">
+      <iframe id="youtubePlayer" src="about:blank" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="controls">
+      <button class="btn" id="playBtn" type="button">▶ Play</button>
+      <button class="btn secondary" id="nextBtn" type="button">Next ⏭</button>
+      <button class="btn secondary" id="prevBtn" type="button">⏮ Previous</button>
+    </div>
+    <p class="play-status" id="playStatus">Ready</p>
+    <a class="yt-link" id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube</a>
+  </section>
+
+  <footer>Vibe Music · Made with care by Keshav</footer>
+</div>
+
+<script>
+const form=document.getElementById('searchForm');
+const query=document.getElementById('query');
+const results=document.getElementById('results');
+const statusText=document.getElementById('status');
+const player=document.getElementById('youtubePlayer');
+const nowTitle=document.getElementById('nowTitle');
+const playStatus=document.getElementById('playStatus');
+const youtubeLink=document.getElementById('youtubeLink');
+let songs=[];
+let currentIndex=-1;
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function playSong(index){
+ if(index<0||index>=songs.length)return;
+ currentIndex=index;
+ const song=songs[index];
+ nowTitle.textContent=song.title;
+ player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&rel=0';
+ youtubeLink.href='https://www.youtube.com/watch?v='+encodeURIComponent(song.id);
+ playStatus.textContent='If playback is unavailable, choose another result or open it on YouTube';
+ document.querySelectorAll('.song .btn').forEach((b,i)=>b.textContent=i===index?'▶ Now Playing':'▶ Play Song');
+ document.getElementById('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderSongs(){
+ results.innerHTML='';
+ if(!songs.length){
+   results.innerHTML='<div class="empty">No results found. Try another song name.</div>';
+   return;
+ }
+ songs.forEach((song,index)=>{
+  const card=document.createElement('article');
+  card.className='song';
+  const img=document.createElement('img');
+  img.className='thumb';img.alt='Song thumbnail';img.loading='lazy';img.src=song.thumbnail||'';
+  const title=document.createElement('h3');title.textContent=song.title;
+  const channel=document.createElement('p');channel.className='channel';channel.textContent=song.channel||'YouTube';
+  const button=document.createElement('button');button.className='btn';button.type='button';button.textContent='▶ Play Song';
+  button.addEventListener('click',()=>playSong(index));
+  card.append(img,title,channel,button);results.append(card);
+ });
+}
+async function searchSongs(term){
+ statusText.textContent='Searching for songs...';
+ try{
+  const response=await fetch('/api/search?q='+encodeURIComponent(term+' Hindi song'));
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Song search failed');
+  songs=(data.items||[]).map(item=>({
+   id:item.videoId,title:item.title,channel:item.channel,
+   thumbnail:item.thumbnail||''
+  }));
+  renderSongs();
+  statusText.textContent=songs.length?songs.length+' songs loaded. Tap Play Song to listen.':'No embeddable songs found. Try another search.';
+ }catch(error){
+  statusText.textContent='Search error: '+error.message;
+ }
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const term=query.value.trim();
+ if(term)searchSongs(term);
+});
+document.getElementById('nextBtn').addEventListener('click',()=>{
+ if(songs.length)playSong((currentIndex+1+songs.length)%songs.length);
+});
+document.getElementById('prevBtn').addEventListener('click',()=>{
+ if(songs.length)playSong((currentIndex-1+songs.length)%songs.length);
+});
+document.getElementById('playBtn').addEventListener('click',()=>{
+ if(currentIndex<0){playStatus.textContent='Choose a song first.';return;}
+ const song=songs[currentIndex];
+ player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&rel=0';
+ playStatus.textContent='Playing in YouTube player';
+});
+</script>
+</body>
+</html>
