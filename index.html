@@ -110,14 +110,34 @@ let currentIndex=-1;
 function escapeHTML(value){
  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function sendYouTubeCommand(command){
+ try{
+  player.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), 'https://www.youtube-nocookie.com');
+ }catch(error){console.warn('YouTube player command unavailable:',error);}
+}
+function updateMediaSession(song){
+ if(!('mediaSession' in navigator))return;
+ try{
+  navigator.mediaSession.metadata=new MediaMetadata({
+   title:song.title,artist:song.channel||'YouTube',album:'Vibe Music',
+   artwork:song.thumbnail?[{src:song.thumbnail,sizes:'120x90',type:'image/jpeg'}]:[]
+  });
+  navigator.mediaSession.setActionHandler('play',()=>sendYouTubeCommand('playVideo'));
+  navigator.mediaSession.setActionHandler('pause',()=>sendYouTubeCommand('pauseVideo'));
+  navigator.mediaSession.setActionHandler('previoustrack',()=>{if(songs.length)playSong((currentIndex-1+songs.length)%songs.length);});
+  navigator.mediaSession.setActionHandler('nexttrack',()=>{if(songs.length)playSong((currentIndex+1)%songs.length);});
+  navigator.mediaSession.playbackState='playing';
+ }catch(error){console.warn('Media Session is not fully supported:',error);}
+}
 function playSong(index){
  if(index<0||index>=songs.length)return;
  currentIndex=index;
  const song=songs[index];
  nowTitle.textContent=song.title;
- player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&rel=0';
+ player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&rel=0&enablejsapi=1&playsinline=1&origin='+encodeURIComponent(location.origin);
  youtubeLink.href='https://www.youtube.com/watch?v='+encodeURIComponent(song.id);
  playStatus.textContent='If playback is unavailable, choose another result or open it on YouTube';
+ updateMediaSession(song);
  document.querySelectorAll('.song .btn').forEach((b,i)=>b.textContent=i===index?'▶ Now Playing':'▶ Play Song');
  document.getElementById('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -168,8 +188,8 @@ document.getElementById('prevBtn').addEventListener('click',()=>{
 });
 document.getElementById('playBtn').addEventListener('click',()=>{
  if(currentIndex<0){playStatus.textContent='Choose a song first.';return;}
- const song=songs[currentIndex];
- player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&rel=0';
+ sendYouTubeCommand('playVideo');
+ if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';
  playStatus.textContent='Playing in YouTube player';
 });
 </script>
